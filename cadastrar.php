@@ -6,21 +6,20 @@ if(isset($_POST['nome'])){
     $email = $_POST['email'];
     $senha = $_POST['senha'];
    
-    $conn = $usuario->conexao();
+    $conn = $usuario->conecta();
     if($conn ){
-        $user= $usuario->checkUser($email)
+        $user= $usuario->checkUser($email);
         if(!$conn){
             $user = $usuario->inserirUsuario($nome,$email,$senha);
-
+            echo "Usuario cadastrado com sucesso  ";
         }else{
-            echo "Usuario JA cadastrado. va para o login "
+            echo "Usuario JA cadastrado. va para o login ";
             exit();
-
         }
     }else{
         echo"Banco indisponivel, tente mais tarde ";
     }
 }else{
-    echo "nao veio post"
+    echo "nao veio post";
 
 }
