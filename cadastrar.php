@@ -1,0 +1,26 @@
+<?php
+require "Usuario.class.php";
+$usuario = new Usuario();
+if(isset($_POST['nome'])){
+    $nome = $_POST['nome'];
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+   
+    $conn = $usuario->conexao();
+    if($conn ){
+        $user= $usuario->checkUser($email)
+        if(!$conn){
+            $user = $usuario->inserirUsuario($nome,$email,$senha);
+
+        }else{
+            echo "Usuario JA cadastrado. va para o login "
+            exit();
+
+        }
+    }else{
+        echo"Banco indisponivel, tente mais tarde ";
+    }
+}else{
+    echo "nao veio post"
+
+}
